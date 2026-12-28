@@ -1,0 +1,35 @@
+# Local production-like stack: MongoDB + the PestSentry image.
+#   cp backend/.env.example .env   (fill in JWT_SECRET at minimum)
+#   docker compose up --build
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      retries: 5
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/pestsentry
+      NODE_ENV: production
+      APP_URL: http://localhost:3001
+      # Local disk storage inside the container unless Supabase vars are set in .env.
+      LOCAL_UPLOAD_DIR: /app/.uploads
+    volumes:
+      - uploads:/app/.uploads
+    ports:
+      - "3001:3001"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
+  uploads:

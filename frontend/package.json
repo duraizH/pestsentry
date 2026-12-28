@@ -1,7 +1,7 @@
 {
-  "name": "frontend",
+  "name": "@pestsentry/web",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,23 +10,19 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "@reduxjs/toolkit": "^2.6.1",
-    "@supabase/supabase-js": "^2.49.4",
-    "axios": "^1.8.4",
-    "bootstrap": "^5.3.5",
-    "jwt-decode": "^4.0.0",
-    "react": "^19.0.0",
-    "react-bootstrap": "^2.10.9",
-    "react-dom": "^19.0.0",
+    "lucide-react": "^1.94.0",
+    "react": "~19.1.0",
+    "react-dom": "~19.1.0",
     "react-hot-toast": "^2.5.2",
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.5.0",
-    "react-spinners": "^0.17.0",
-    "react-type-animation": "^3.2.0",
-    "redux-persist": "^6.0.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
@@ -34,6 +30,7 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^15.15.0",
+    "tailwindcss": "^4.3.5",
     "vite": "^6.2.0"
   }
 }

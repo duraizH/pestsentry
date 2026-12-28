@@ -1,28 +1,42 @@
 {
-  "name": "pestsentry",
-  "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "start": "node index.js",
-    "dev": "cross-env NODE_ENV=development node --watch index.js",
-    "test": "cross-env  NODE_ENV=test node --test",
-    "build:ui": "cd ../frontend && npm install && npm run build && cd ../backend && npm install && rm -rf dist && cp -r ../frontend/dist .",
-    "deploy:full": "npm run build:ui"
+  "name": "@pestsentry/api",
+  "version": "2.0.0",
+  "private": true,
+  "description": "PestSentry API: pest control service records, compliance reports and metered AI summaries",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.11"
   },
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "dev:memory": "node --env-file-if-exists=.env scripts/dev-memory.js",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
+    "migrate:v2": "node --env-file-if-exists=.env scripts/migrate-v2.js"
+  },
+  "license": "UNLICENSED",
   "dependencies": {
-    "@google/genai": "^0.10.0",
+    "@google/genai": "^3.12.0",
     "@supabase/supabase-js": "^2.49.4",
-    "bcrypt": "^5.1.1",
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
-    "cross-env": "^7.0.3",
-    "dotenv": "^16.5.0",
+    "dejavu-fonts-ttf": "^2.37.3",
     "express": "^5.1.0",
-    "express-validator": "^7.2.1",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.13.2",
-    "multer": "^1.4.5-lts.2"
+    "multer": "^2.0.0",
+    "nodemailer": "^11.4.1",
+    "pdfkit": "^0.21.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.1.0",
+    "supertest": "^7.3.2"
   }
 }

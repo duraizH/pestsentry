@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink-950: #05070a;
+  --color-ink-900: #07090c;
+  --color-ink-850: #0b0f14;
+  --color-ink-800: #0f141b;
+  --color-ink-700: #161d27;
+  --color-ink-600: #1f2834;
+  --color-ink-500: #2b3644;
+  --color-fog-400: #8b97a3;
+  --color-fog-300: #aab4be;
+  --color-fog-100: #e7ecef;
+
+  --color-sentry-300: #8ff5c9;
+  --color-sentry-400: #4cecaa;
+  --color-sentry-500: #22d68f;
+  --color-sentry-600: #12b073;
+  --color-lime-glow: #c4f25c;
+  --color-pest-400: #ff7a5c;
+  --color-pest-500: #ff5436;
+  --color-amber-glow: #ffb547;
+
+  --animate-crawl: crawl 6s linear infinite;
+  --animate-fade-up: fade-up 0.5s ease-out both;
+
+  @keyframes crawl {
+    0% { offset-distance: 0%; }
+    100% { offset-distance: 100%; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition select-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-ink-900 font-sans text-fog-100 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  ::selection { background: color-mix(in oklab, var(--color-sentry-400) 35%, transparent); }
+  :focus-visible { outline: 2px solid var(--color-sentry-400); outline-offset: 2px; }
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(180deg, rgb(22 29 39 / 0.72), rgb(11 15 20 / 0.72));
+    backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgb(255 255 255 / 0.07);
+  }
+  .card {
+    @apply rounded-2xl border border-white/[0.07] bg-ink-850/80;
+    box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.6);
+  }
+  .modal {
+    margin: auto; max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain;
+    opacity: 1; transform: none; transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+    @starting-style { opacity: 0; transform: translateY(8px) scale(0.985); }
+  }
+  .drawer { margin: 0; height: 100dvh; max-height: none; max-width: none; padding: 0; background: transparent; }
+  .modal::backdrop, .drawer::backdrop { background: rgb(0 0 0 / 0.7); overflow: hidden; overscroll-behavior: contain; }
+  textarea.input { field-sizing: content; max-height: 28rem; }
+  /* Data tables: figures line up, and wide tables scroll inside their own card. */
+  .table-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+  .table { @apply w-full text-left text-sm; font-variant-numeric: tabular-nums; }
+  .table th { @apply px-5 py-3 text-xs font-medium whitespace-nowrap text-fog-400; }
+  .table td { @apply px-5 py-3.5 align-top; }
+  .table thead { @apply border-b border-white/[0.07]; }
+  .table tbody tr { @apply border-b border-white/5 last:border-0; }
+  /* The link in the first cell covers its whole row. */
+  .row-link { position: relative; }
+  .row-link a::after { content: ""; position: absolute; inset: 0; }
+  .table .num { @apply text-right whitespace-nowrap; }
+  .tab { @apply relative px-1 py-3 text-sm whitespace-nowrap text-fog-400 transition hover:text-fog-100; }
+  .tab[aria-current] { @apply text-fog-100; }
+  .tab[aria-current]::after { content: ""; @apply absolute inset-x-0 -bottom-px border-b-2 border-sentry-400; }
+  .toast-layer { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; overflow: visible; pointer-events: none; }
+  .field-label { @apply mb-1.5 block text-xs font-medium tracking-wide text-fog-300; }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-ink-950/60 px-3.5 py-2.5 text-sm text-fog-100 placeholder:text-fog-400 transition outline-none;
+    @apply focus:border-sentry-400/60 focus:ring-4 focus:ring-sentry-400/10;
+  }
+  .input[aria-invalid="true"] { @apply border-pest-500/70 ring-4 ring-pest-500/10; }
+  .btn-primary {
+    @apply btn text-ink-950;
+    background: linear-gradient(180deg, var(--color-sentry-400), var(--color-sentry-600));
+    box-shadow: 0 0 0 1px rgb(76 236 170 / 0.4), 0 8px 24px -8px rgb(34 214 143 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-ghost { @apply btn border border-white/10 bg-white/[0.03] text-fog-100 hover:bg-white/[0.07]; }
+  .btn-danger { @apply btn border border-pest-500/40 bg-pest-500/10 text-pest-400 hover:bg-pest-500/20; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .mono-label { @apply font-mono text-[11px] uppercase tracking-[0.18em] text-fog-400; }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-sentry-300), var(--color-lime-glow) 60%, var(--color-sentry-400));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .scan-line { position: relative; overflow: hidden; }
+  .scan-line::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgb(76 236 170 / 0.08) 50%, transparent 100%);
+    transform: translateY(-100%);
+    animation: scan 3.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes scan { to { transform: translateY(100%); } }
+}
+
+/* Printable service report: always white paper, regardless of app theme. */
+@media print {
+  @page { size: letter; margin: 14mm; }
+  html, body { background: #fff !important; color: #111 !important; color-scheme: light; }
+  .no-print { display: none !important; }
+  .print-sheet { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  .avoid-break { break-inside: avoid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
